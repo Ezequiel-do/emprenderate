@@ -1,0 +1,52 @@
+<%- include('../partials/header') %>
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">Apoya lo local</span>
+    <h1>Descubre negocios<br>con buena reputación.</h1>
+    <p>Encuentra sabores, servicios e ideas únicas en tu comunidad.</p>
+  </div>
+  <div class="hero-stamp"><span>Hecho</span><strong>cerca</strong><span>de ti</span></div>
+</section>
+<section class="section-heading">
+  <div><span class="eyebrow">Directorio local</span><h2>Negocios para descubrir</h2></div>
+  <span class="muted"><%= negocios.length %> resultados</span>
+</section>
+<form class="filter-bar" action="/negocios" method="get">
+  <label class="search-field"><span aria-hidden="true">⌕</span><input type="search" name="q" value="<%= filtros.q %>" placeholder="Busca un negocio, marca o zona"></label>
+  <label class="sr-only" for="filtro-categoria">Categoría</label>
+  <select id="filtro-categoria" name="categoria">
+    <option value="">Todas las categorías</option>
+    <% categorias.forEach((categoria) => { %><option value="<%= categoria.id %>" <%= String(filtros.categoria) === String(categoria.id) ? 'selected' : '' %>><%= categoria.nombre %></option><% }) %>
+  </select>
+  <label class="sr-only" for="filtro-orden">Ordenar</label>
+  <select id="filtro-orden" name="orden">
+    <option value="recientes" <%= filtros.orden === 'recientes' ? 'selected' : '' %>>Más recientes</option>
+    <option value="mejor" <%= filtros.orden === 'mejor' ? 'selected' : '' %>>Mejor calificados</option>
+    <option value="comentados" <%= filtros.orden === 'comentados' ? 'selected' : '' %>>Más reseñados</option>
+  </select>
+  <button class="button button-dark" type="submit">Filtrar</button>
+</form>
+<section class="business-grid">
+  <% if (negocios.length) { %>
+    <% negocios.forEach((negocio) => { %>
+      <article class="business-card">
+        <a class="card-image-link" href="/negocios/<%= negocio.id %>" aria-label="Ver <%= negocio.nombre_negocio %>">
+          <% if (negocio.foto_local) { %><img class="card-cover" src="<%= negocio.foto_local %>" alt="Fachada de <%= negocio.nombre_negocio %>">
+          <% } else { %><div class="image-placeholder"><span>EMPRENDIMIENTO LOCAL</span><strong><%= negocio.marca %></strong></div><% } %>
+        </a>
+        <div class="business-card-body">
+          <div class="card-title-row">
+            <% if (negocio.logo_marca) { %><img class="business-logo" src="<%= negocio.logo_marca %>" alt="Logo de <%= negocio.marca %>"><% } %>
+            <div><span class="category-label"><%= negocio.categoria_nombre %></span><h3><a href="/negocios/<%= negocio.id %>"><%= negocio.nombre_negocio %></a></h3></div>
+          </div>
+          <p class="brand-name"><%= negocio.marca %></p>
+          <p class="card-address"><span aria-hidden="true">⌖</span> <%= negocio.direccion %></p>
+          <div class="rating-line"><span class="stars">★</span><strong><%= Number(negocio.promedio).toFixed(1) %></strong><span class="muted">(<%= negocio.total_resenas %> reseñas)</span></div>
+        </div>
+      </article>
+    <% }) %>
+  <% } else { %>
+    <div class="empty-state"><div class="empty-icon">⌕</div><h3>No encontramos resultados</h3><p>Prueba otra búsqueda o explora todas las categorías.</p><a class="button button-outline" href="/negocios">Ver todos los negocios</a></div>
+  <% } %>
+</section>
+<%- include('../partials/footer') %>

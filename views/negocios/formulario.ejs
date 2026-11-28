@@ -1,0 +1,30 @@
+<%- include('../partials/header') %>
+<section class="page-heading">
+  <a class="back-link" href="/mis-negocios">← Volver a mis negocios</a>
+  <span class="eyebrow">Tu vitrina local</span>
+  <h1><%= accion === 'crear' ? 'Presenta tu negocio' : 'Actualiza tu negocio' %></h1>
+  <p>Completa la información para que más personas te encuentren.</p>
+</section>
+<form class="panel business-form" action="<%= accion === 'crear' ? '/negocios' : `/negocios/${negocio.id}/editar` %>" method="post" enctype="multipart/form-data">
+  <div class="form-grid">
+    <label>Nombre del negocio<input name="nombre_negocio" maxlength="150" value="<%= negocio.nombre_negocio || '' %>" required></label>
+    <label>Marca<input name="marca" maxlength="150" value="<%= negocio.marca || '' %>" required></label>
+    <label>Categoría<select name="categoria_id" required><option value="">Selecciona una categoría</option><% categorias.forEach((categoria) => { %><option value="<%= categoria.id %>" <%= String(negocio.categoria_id || '') === String(categoria.id) ? 'selected' : '' %>><%= categoria.nombre %></option><% }) %></select></label>
+    <label>Correo de contacto<input type="email" name="correo_contacto" maxlength="190" value="<%= negocio.correo_contacto || '' %>" required></label>
+    <label>Dirección<input name="direccion" maxlength="255" value="<%= negocio.direccion || '' %>" required></label>
+    <label>WhatsApp <span class="muted">(número con código de país o enlace)</span><input name="whatsapp" value="<%= negocio.whatsapp || '' %>" placeholder="+51987654321" required></label>
+    <label class="form-full">Descripción<textarea name="descripcion" rows="5" required><%= negocio.descripcion || '' %></textarea></label>
+  </div>
+  <div class="upload-grid">
+    <% [['foto_local','Foto del local'],['logo_marca','Logo de marca'],['imagen_qr','Código QR']].forEach(([campo, etiqueta]) => { %>
+      <label class="upload-card"><strong><%= etiqueta %></strong><span class="muted">JPG, PNG o WEBP · máximo 5 MB</span>
+        <input type="file" name="<%= campo %>" accept="image/jpeg,image/png,image/webp" data-preview="<%= campo %>">
+        <span class="preview-frame">
+          <% if (negocio[campo]) { %><img class="image-preview" src="<%= negocio[campo] %>" alt="Imagen actual: <%= etiqueta %>"><% } else { %><span class="preview-empty">Vista previa</span><% } %>
+        </span>
+      </label>
+    <% }) %>
+  </div>
+  <div class="form-actions"><a class="button button-outline" href="/mis-negocios">Cancelar</a><button class="button button-primary" type="submit"><%= accion === 'crear' ? 'Guardar negocio' : 'Guardar cambios' %></button></div>
+</form>
+<%- include('../partials/footer') %>

@@ -1,0 +1,19 @@
+<header class="site-header">
+  <nav class="nav container" aria-label="Navegación principal">
+    <a class="brand" href="/"><span class="brand-mark">E</span><span>Emprende<span class="brand-accent">Rate</span></span></a>
+    <div class="nav-links">
+      <a href="/negocios">Explorar</a>
+      <% if (usuarioActual && usuarioActual.rol === 'empresario') { %>
+        <a href="/mis-negocios">Mis negocios</a>
+        <a href="/dashboard">Panel</a>
+      <% } %>
+      <% if (usuarioActual) { %>
+        <span class="nav-user">Hola, <%= usuarioActual.nombre %></span>
+        <form action="/logout" method="post"><button class="button button-quiet button-small" type="submit">Salir</button></form>
+      <% } else { %>
+        <a href="/login">Iniciar sesión</a>
+        <a class="button button-primary button-small" href="/register">Crear cuenta</a>
+      <% } %>
+    </div>
+  </nav>
+</header>

@@ -1,0 +1,75 @@
+<%- include('../partials/header') %>
+<a class="back-link" href="/negocios">← Explorar negocios</a>
+<section class="detail-hero">
+  <div class="detail-cover">
+    <% if (negocio.foto_local) { %><img src="<%= negocio.foto_local %>" alt="Fachada de <%= negocio.nombre_negocio %>"><% } else { %><div class="image-placeholder detail-placeholder"><span>DESCUBRE LO LOCAL</span><strong><%= negocio.marca %></strong></div><% } %>
+  </div>
+  <div class="detail-intro">
+    <span class="eyebrow"><%= negocio.categoria_nombre %></span>
+    <div class="detail-brand">
+      <% if (negocio.logo_marca) { %><img class="detail-logo" src="<%= negocio.logo_marca %>" alt="Logo de <%= negocio.marca %>"><% } %>
+      <div><h1><%= negocio.nombre_negocio %></h1><p class="brand-name"><%= negocio.marca %></p></div>
+    </div>
+    <div class="detail-rating"><span class="stars">★</span><strong><%= Number(negocio.promedio).toFixed(1) %></strong><span>de 5 · <%= negocio.total_resenas %> reseñas</span></div>
+    <p class="detail-description"><%= negocio.descripcion %></p>
+    <div class="contact-list">
+      <p><span>⌖</span><%= negocio.direccion %></p>
+      <p><span>✉</span><a href="mailto:<%= negocio.correo_contacto %>"><%= negocio.correo_contacto %></a></p>
+    </div>
+    <% if (negocio.whatsapp) { %><a class="button button-whatsapp" href="<%= negocio.whatsapp %>" target="_blank" rel="noopener">◉ Contactar por WhatsApp</a><% } %>
+  </div>
+</section>
+<div class="detail-columns">
+  <section class="panel review-panel">
+    <div class="section-heading compact-heading"><div><span class="eyebrow">Opiniones de la comunidad</span><h2>Reseñas y calificaciones</h2></div></div>
+    <div class="distribution">
+      <% for (let estrella = 5; estrella >= 1; estrella -= 1) { const porcentaje = negocio.total_resenas ? Math.round((conteos[estrella] / negocio.total_resenas) * 100) : 0; %>
+        <div class="distribution-row"><span><%= estrella %> <span class="stars">★</span></span><div class="distribution-track"><span style="width:<%= porcentaje %>%"></span></div><span class="muted"><%= conteos[estrella] %></span></div>
+      <% } %>
+    </div>
+    <% if (!usuarioActual) { %>
+      <div class="review-prompt"><p>¿Ya visitaste este lugar? Tu opinión ayuda a toda la comunidad.</p><a class="button button-primary" href="/login">Inicia sesión para opinar</a></div>
+    <% } else if (esPropietario) { %>
+      <div class="review-prompt"><p>Como propietario, no puedes publicar reseñas en tu propio negocio.</p></div>
+    <% } else { %>
+      <form class="review-form" action="/negocios/<%= negocio.id %>/resenas" method="post">
+        <h3>Comparte tu experiencia</h3>
+        <fieldset class="rating-picker"><legend>Tu calificación</legend>
+          <% for (let estrella = 1; estrella <= 5; estrella += 1) { %><input type="radio" id="rating-<%= estrella %>" name="calificacion" value="<%= estrella %>" required><label for="rating-<%= estrella %>" title="<%= estrella %> estrellas">★</label><% } %>
+        </fieldset>
+        <label class="sr-only" for="nuevo-comentario">Tu comentario</label><textarea id="nuevo-comentario" name="comentario" rows="4" placeholder="¿Qué te gustó de tu visita?" required></textarea>
+        <button class="button button-primary" type="submit">Publicar reseña</button>
+      </form>
+    <% } %>
+    <div class="review-list">
+      <% if (!resenas.length) { %><p class="muted no-reviews">Aún no hay reseñas. ¡Sé la primera persona en compartir su experiencia!</p><% } %>
+      <% resenas.forEach((resena) => { %>
+        <article class="review-item">
+          <div class="review-avatar"><%= resena.usuario_nombre.charAt(0).toUpperCase() %></div>
+          <div class="review-content">
+            <div class="review-meta"><div><strong><%= resena.usuario_nombre %></strong><div class="review-stars" aria-label="<%= resena.calificacion %> de 5 estrellas"><%= '★'.repeat(resena.calificacion) %><span><%= '★'.repeat(5 - resena.calificacion) %></span></div></div><time><%= new Date(resena.creado_en).toLocaleDateString('es-PE') %></time></div>
+            <p><%= resena.comentario %></p>
+            <% if (usuarioActual && Number(usuarioActual.id) === Number(resena.usuario_id)) { %>
+              <details class="review-edit"><summary>Editar mi reseña</summary>
+                <form action="/resenas/<%= resena.id %>/editar" method="post" class="form-stack">
+                  <label>Calificación<select name="calificacion" required><% for (let estrella = 1; estrella <= 5; estrella += 1) { %><option value="<%= estrella %>" <%= Number(resena.calificacion) === estrella ? 'selected' : '' %>><%= estrella %> estrella<%= estrella > 1 ? 's' : '' %></option><% } %></select></label>
+                  <label>Comentario<textarea name="comentario" rows="3" required><%= resena.comentario %></textarea></label>
+                  <button class="button button-outline button-small" type="submit">Guardar cambios</button>
+                </form>
+                <form action="/resenas/<%= resena.id %>/eliminar" method="post" data-confirm="¿Eliminar tu reseña?"><button class="text-danger" type="submit">Eliminar reseña</button></form>
+              </details>
+            <% } %>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </section>
+  <aside class="detail-aside">
+    <div class="panel aside-card"><span class="eyebrow">Información</span><h3>Visita y descubre</h3><p class="muted">Negocio local de <%= negocio.categoria_nombre %>, compartido por <%= negocio.propietario_nombre %>.</p><div class="aside-stat"><strong><%= Number(negocio.promedio).toFixed(1) %></strong><span>calificación promedio</span></div><div class="aside-stat"><strong><%= negocio.total_resenas %></strong><span>opiniones publicadas</span></div></div>
+    <% if (negocio.imagen_qr) { %>
+      <div class="panel qr-card"><span class="eyebrow">Conecta con su marca</span><h3>Código QR</h3><button class="qr-open" type="button" data-modal-open="qr-modal"><img src="<%= negocio.imagen_qr %>" alt="Código QR de <%= negocio.nombre_negocio %>"><span>Ampliar código QR</span></button></div>
+    <% } %>
+  </aside>
+</div>
+<% if (negocio.imagen_qr) { %><div class="modal" id="qr-modal" aria-hidden="true"><div class="modal-backdrop" data-modal-close></div><div class="modal-content" role="dialog" aria-modal="true" aria-label="Código QR ampliado"><button class="modal-close" type="button" data-modal-close aria-label="Cerrar">×</button><img src="<%= negocio.imagen_qr %>" alt="Código QR ampliado de <%= negocio.nombre_negocio %>"></div></div><% } %>
+<%- include('../partials/footer') %>

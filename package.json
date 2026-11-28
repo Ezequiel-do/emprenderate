@@ -1,0 +1,19 @@
+{
+  "name": "emprenderate",
+  "version": "1.0.0",
+  "description": "Directorio de negocios locales y reseñas de satisfacción",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "seed": "node seed.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "multer": "^2.0.2",
+    "mysql2": "^3.12.0"
+  }
+}

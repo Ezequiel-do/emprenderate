@@ -1,0 +1,25 @@
+<%- include('../partials/header') %>
+<section class="page-heading heading-row">
+  <div><span class="eyebrow">Tu espacio de gestión</span><h1>Mis negocios</h1><p>Administra tu información y conoce la opinión de tus clientes.</p></div>
+  <a class="button button-primary" href="/negocios/nuevo">＋ Registrar negocio</a>
+</section>
+<section class="owned-list">
+  <% if (negocios.length) { %>
+    <% negocios.forEach((negocio) => { %>
+      <article class="owned-card">
+        <div class="owned-image">
+          <% if (negocio.foto_local) { %><img src="<%= negocio.foto_local %>" alt="Fachada de <%= negocio.nombre_negocio %>"><% } else { %><div class="image-placeholder"><strong><%= negocio.marca %></strong></div><% } %>
+        </div>
+        <div class="owned-info"><span class="category-label"><%= negocio.categoria_nombre %></span><h2><%= negocio.nombre_negocio %></h2><p><%= negocio.direccion %></p>
+          <div class="rating-line"><span class="stars">★</span><strong><%= Number(negocio.promedio).toFixed(1) %></strong><span class="muted"><%= negocio.total_resenas %> reseñas</span></div>
+        </div>
+        <div class="owned-actions"><a class="button button-outline button-small" href="/negocios/<%= negocio.id %>">Ver ficha</a><a class="button button-quiet button-small" href="/negocios/<%= negocio.id %>/editar">Editar</a>
+          <form action="/negocios/<%= negocio.id %>/eliminar" method="post" data-confirm="¿Eliminar este negocio y todas sus reseñas?"><button class="button button-danger-quiet button-small" type="submit">Eliminar</button></form>
+        </div>
+      </article>
+    <% }) %>
+  <% } else { %>
+    <div class="empty-state"><div class="empty-icon">＋</div><h3>Tu primer negocio empieza aquí</h3><p>Agrega los datos de tu emprendimiento para aparecer en el directorio.</p><a class="button button-primary" href="/negocios/nuevo">Registrar negocio</a></div>
+  <% } %>
+</section>
+<%- include('../partials/footer') %>

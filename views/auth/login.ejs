@@ -1,0 +1,25 @@
+<%- include('../partials/header') %>
+<section class="auth-layout">
+  <div class="auth-intro">
+    <span class="eyebrow">Tu comunidad, más cerca</span>
+    <h1>Encuentra lugares que vale la pena recomendar.</h1>
+    <p>Explora negocios locales, comparte tu experiencia y ayuda a crecer a quienes emprenden.</p>
+  </div>
+  <div class="panel auth-panel">
+    <h2>Iniciar sesión</h2>
+    <p class="muted">Ingresa a tu cuenta para continuar.</p>
+    <form action="/login" method="post" class="form-stack">
+      <label>Correo electrónico<input type="email" name="email" autocomplete="email" required></label>
+      <label>Contraseña<input type="password" name="password" autocomplete="current-password" required></label>
+      <button class="button button-primary button-wide" type="submit">Entrar a mi cuenta</button>
+    </form>
+    <p class="form-switch">¿Aún no tienes cuenta? <a href="/register">Regístrate</a></p>
+    <aside class="demo-card">
+      <strong>Prueba EmprendeRate</strong>
+      <p>Empresario: <code>empresario@demo.com</code></p>
+      <p>Cliente: <code>usuario@demo.com</code></p>
+      <p>Contraseña para ambas cuentas: <code>123456</code></p>
+    </aside>
+  </div>
+</section>
+<%- include('../partials/footer') %>

@@ -1,0 +1,21 @@
+<%- include('../partials/header') %>
+<section class="page-heading heading-row">
+  <div><span class="eyebrow">Tu negocio, en perspectiva</span><h1>Panel de resultados</h1><p>Un resumen de la experiencia de tus clientes.</p></div>
+  <a class="button button-primary" href="/mis-negocios">Gestionar negocios</a>
+</section>
+<section class="kpi-grid">
+  <article class="kpi-card"><span class="kpi-icon">⌂</span><span class="kpi-label">Mis negocios</span><strong><%= metricas.kpis.total_negocios %></strong><span class="muted">emprendimientos activos</span></article>
+  <article class="kpi-card"><span class="kpi-icon">✎</span><span class="kpi-label">Reseñas recibidas</span><strong><%= metricas.kpis.total_resenas %></strong><span class="muted">opiniones de clientes</span></article>
+  <article class="kpi-card"><span class="kpi-icon">★</span><span class="kpi-label">Satisfacción general</span><strong><%= Number(metricas.kpis.promedio_general).toFixed(1) %><small>/ 5</small></strong><span class="muted">promedio de calificaciones</span></article>
+  <article class="kpi-card"><span class="kpi-icon">✦</span><span class="kpi-label">Mejor calificado</span><strong class="kpi-best"><%= mejorNegocio ? mejorNegocio.nombre_negocio : 'Aún sin reseñas' %></strong><span class="muted"><%= mejorNegocio ? `${Number(mejorNegocio.promedio).toFixed(1)} de 5 · ${mejorNegocio.total_resenas} reseñas` : 'Invita a tus clientes a opinar' %></span></article>
+</section>
+<section class="charts-grid">
+  <article class="panel chart-card"><span class="eyebrow">Todas tus reseñas</span><h2>Distribución de estrellas</h2><div class="chart-wrap"><canvas id="starsChart" aria-label="Distribución de reseñas por estrellas"></canvas></div></article>
+  <article class="panel chart-card"><span class="eyebrow">Comparación de negocios</span><h2>Promedio por negocio</h2><div class="chart-wrap"><canvas id="businessChart" aria-label="Promedio de satisfacción por negocio"></canvas></div></article>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<div id="chart-data" hidden
+  data-stars="<%= JSON.stringify(estrellaData) %>"
+  data-business-names="<%= JSON.stringify(metricas.negocios.map((negocio) => negocio.nombre_negocio)) %>"
+  data-business-ratings="<%= JSON.stringify(metricas.negocios.map((negocio) => Number(negocio.promedio))) %>"></div>
+<%- include('../partials/footer') %>
